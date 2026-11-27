@@ -21,6 +21,7 @@ class NotificationController
   Future<Notification> loadInitial() async {
     return Notification(
       path: path,
+      time: DateTime.now(),
       appName: await _proxy.appName,
       appIcon: await _proxy.appIcon,
       summary: await _proxy.summary,

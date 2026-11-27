@@ -2,6 +2,7 @@ import 'package:dbus/dbus.dart';
 
 class Notification {
   final DBusObjectPath path;
+  final DateTime time;
   final String appName;
   final String appIcon;
   final String summary;
@@ -10,6 +11,7 @@ class Notification {
 
   const Notification({
     required this.path,
+    required this.time,
     required this.appName,
     required this.appIcon,
     required this.summary,
@@ -19,6 +21,7 @@ class Notification {
 
   Notification copyWith({
     DBusObjectPath? path,
+    DateTime? time,
     String? appName,
     String? appIcon,
     String? summary,
@@ -27,6 +30,7 @@ class Notification {
   }) {
     return Notification(
       path: path ?? this.path,
+      time: time ?? this.time,
       appName: appName ?? this.appName,
       appIcon: appIcon ?? this.appIcon,
       summary: summary ?? this.summary,
