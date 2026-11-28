@@ -16,7 +16,9 @@ export 'src/services/power_manager/model/battery_device.dart';
 export 'src/services/power_manager/model/power_action_capability.dart';
 
 // SessionManagerService
-export 'src/services/session_manager/session_manager_service.dart';
+export 'src/services/session_manager/service/session_manager_service.dart';
+export 'src/services/session_manager/model/session_created_info.dart';
+export 'src/services/session_manager/model/session_info.dart';
 
 // AccountManagerService
 export 'src/services/account_manager/account_manager_service.dart';
