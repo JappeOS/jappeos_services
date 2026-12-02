@@ -31,13 +31,20 @@ class SessionManagerService extends Service {
   Future<void> unlockSession(String sessionId, String password) =>
       _proxy.unlockSession(sessionId, password);
 
+  /// Confirms that the specified session is locked. Throws on failure.
+  /// Call this after receiving a SessionLocked signal to acknowledge that
+  /// the session is locked.
+  Future<void> confirmSessionLocked(String sessionId, int lockRequestId) =>
+      _proxy.confirmSessionLocked(sessionId, lockRequestId);
+
   /// Queries whether the specified session is currently locked. Throws on failure.
   Future<bool> isSessionLocked(String sessionId) =>
       _proxy.isSessionLocked(sessionId);
 
-  /// IDs of sessions that become locked after subscribing; no initial snapshot.
+  /// Session IDs and request IDs of sessions that become locked after
+  /// subscribing; no initial snapshot.
   /// Cancel the subscription when it is no longer needed, before disposal.
-  Stream<String> sessionLocked() => _proxy.sessionLocked();
+  Stream<(String, int)> sessionLocked() => _proxy.sessionLocked();
 
   /// IDs of sessions that become unlocked after subscribing; no initial snapshot.
   /// Cancel the subscription when it is no longer needed, before disposal.

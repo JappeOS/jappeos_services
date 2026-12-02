@@ -62,6 +62,13 @@ class SessionManagerProxy extends DbusProxy {
     ], replySignature: DBusSignature(''));
   }
 
+  Future<void> confirmSessionLocked(String sessionId, int lockRequestId) async {
+    await object.callMethod(interface, 'ConfirmSessionLocked', [
+      DBusString(sessionId),
+      DBusUint32(lockRequestId),
+    ], replySignature: DBusSignature(''));
+  }
+
   Future<bool> isSessionLocked(String sessionId) async {
     final reply = await object.callMethod(interface, 'IsSessionLocked', [
       DBusString(sessionId),
@@ -70,11 +77,11 @@ class SessionManagerProxy extends DbusProxy {
   }
 
   /// Signal: SessionLocked(s).
-  Stream<String> sessionLocked() => signals(
+  Stream<(String, int)> sessionLocked() => signals(
     interface,
     'SessionLocked',
-    DBusSignature('s'),
-  ).map((signal) => signal.values.single.asString());
+    DBusSignature('su'),
+  ).map((signal) => (signal.values[0].asString(), signal.values[1].asUint32()));
 
   /// Signal: SessionUnlocked(s).
   Stream<String> sessionUnlocked() => signals(
