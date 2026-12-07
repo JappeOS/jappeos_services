@@ -5,6 +5,7 @@ library jappeos_services;
 
 // Main
 export 'src/services/jappeos_service_provider.dart';
+export 'src/services/service.dart' show Service;
 export 'src/utils/dbus/resource.dart' show ServiceStatus;
 
 // LoggerService
