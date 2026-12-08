@@ -15,6 +15,7 @@ sealed class ServiceRegistry {
       ChangeNotifierProvider(create: (_) => InstallerService()),
       ChangeNotifierProvider(create: (_) => AudioService()),
       ChangeNotifierProvider(create: (_) => NotificationManagerService()),
+      ChangeNotifierProvider(create: (_) => DesktopSettingsService()),
     ];
   }
 
