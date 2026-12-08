@@ -47,3 +47,6 @@ export 'src/services/audio/model/audio_stream.dart';
 // NotificationManagerService
 export 'src/services/notification_manager/service/notification_manager_service.dart';
 export 'src/services/notification_manager/model/notification.dart';
+
+// DesktopSettingsService
+export 'src/services/desktop_settings/service/desktop_settings_service.dart';
