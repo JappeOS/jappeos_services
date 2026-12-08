@@ -39,7 +39,7 @@ class DesktopSettingsService extends Service {
     if (mounted) log.severe('Desktop settings watch failed', error, stack);
   }
 
-  String? get appearanceWallpaper => _appearanceWallpaper;
+  String get appearanceWallpaper => _appearanceWallpaper;
 
   @override
   void dispose() {
