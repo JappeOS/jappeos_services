@@ -50,3 +50,4 @@ export 'src/services/notification_manager/model/notification.dart';
 
 // DesktopSettingsService
 export 'src/services/desktop_settings/service/desktop_settings_service.dart';
+export 'src/services/desktop_settings/model/color_scheme.dart';

@@ -1,0 +1,4 @@
+enum ColorScheme {
+  light,
+  dark,
+}

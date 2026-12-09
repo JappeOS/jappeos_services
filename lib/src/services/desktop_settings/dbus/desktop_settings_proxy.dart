@@ -6,6 +6,7 @@ class DesktopSettingsProxy extends DbusProxy {
   static const interface = 'org.jappeos.DesktopSettings1';
 
   static const kAppearanceWallpaper = 'AppearanceWallpaper';
+  static const kAppearanceColorScheme = 'AppearanceColorScheme';
 
   DesktopSettingsProxy(
     DBusClient client, {
@@ -19,6 +20,12 @@ class DesktopSettingsProxy extends DbusProxy {
   Future<void> setAppearanceWallpaper(String wallpaper) =>
       object.setProperty(interface, kAppearanceWallpaper, DBusString(wallpaper));
 
+  Future<void> setAppearanceColorScheme(String colorScheme) =>
+      object.setProperty(interface, kAppearanceColorScheme, DBusString(colorScheme));
+
   Future<String> get appearanceWallpaper async =>
       (await object.getProperty(interface, kAppearanceWallpaper)).asString();
+
+  Future<String> get appearanceColorScheme async =>
+      (await object.getProperty(interface, kAppearanceColorScheme)).asString();
 }
