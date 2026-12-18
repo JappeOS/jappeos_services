@@ -22,6 +22,13 @@ class SessionManagerObject extends DBusObject {
     expect(call.interface, sessionInterface);
     if (failure != null) return DBusMethodErrorResponse(failure!);
     switch (call.name) {
+      case 'CreateSession':
+        expect(call.values, [DBusString('user'), DBusString('password')]);
+        return DBusMethodSuccessResponse([
+          DBusString('session-1'),
+          DBusUint32(1000),
+          DBusString('seat0'),
+        ]);
       case 'GetSessionID':
         expect(call.values, isEmpty);
         return DBusMethodSuccessResponse([DBusString('session-1')]);
@@ -71,6 +78,21 @@ void main() {
     await client.close();
     await server.close();
     await bus.close();
+  });
+
+  test('createSession propagates a failed login and allows retry', () async {
+    object.failure = 'org.freedesktop.DBus.Error.AuthFailed';
+    await expectLater(
+      service.createSession('user', 'wrong'),
+      throwsA(isA<DBusMethodResponseException>()),
+    );
+    expect(object.calls.single.name, 'CreateSession');
+
+    object.failure = null;
+    final session = await service.createSession('user', 'password');
+    expect(session.sessionId, 'session-1');
+    expect(session.uid, 1000);
+    expect(session.seat, 'seat0');
   });
 
   test('gets the current session ID without arguments', () async {

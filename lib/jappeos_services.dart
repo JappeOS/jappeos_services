@@ -25,6 +25,8 @@ export 'src/services/session_manager/model/session_info.dart';
 export 'src/services/account_manager/account_manager_service.dart';
 
 // NetworkManagerService
+export 'src/services/network_manager/service/network_device_controller.dart'
+    show WifiAuthException, WifiConnectException;
 export 'src/services/network_manager/service/network_manager_service.dart';
 export 'src/services/network_manager/model/network_connection.dart';
 export 'src/services/network_manager/model/network_device.dart';
