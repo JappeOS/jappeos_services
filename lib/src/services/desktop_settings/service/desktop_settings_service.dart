@@ -12,8 +12,10 @@ class DesktopSettingsService extends Service {
   final Logger log = createLogger('DesktopSettingsService');
   late final DesktopSettingsProxy _proxy;
   late final DbusPropertyWatcher _properties;
+
   String _appearanceWallpaper = "";
   ColorScheme? _appearanceColorScheme;
+  String? _appearanceTheme;
 
   DesktopSettingsService() : super(ServiceType.session) {
     _proxy = DesktopSettingsProxy(client);
@@ -29,11 +31,14 @@ class DesktopSettingsService extends Service {
               properties[DesktopSettingsProxy.kAppearanceColorScheme]?.asString()
               ?? ""
             );
+        _appearanceTheme =
+            properties[DesktopSettingsProxy.kAppearanceTheme]?.asString();
         notifyListeners();
       },
       onUnavailable: () {
         _appearanceWallpaper = "";
         _appearanceColorScheme = null;
+        _appearanceTheme = null;
         notifyListeners();
       },
       onError: _onError,
@@ -50,6 +55,7 @@ class DesktopSettingsService extends Service {
 
   String get appearanceWallpaper => _appearanceWallpaper;
   ColorScheme? get appearanceColorScheme => _appearanceColorScheme;
+  String? get appearanceTheme => _appearanceTheme;
 
   @override
   void dispose() {
@@ -64,4 +70,7 @@ class DesktopSettingsService extends Service {
 
   Future<void> setAppearanceColorScheme(ColorScheme colorScheme) =>
       _proxy.setAppearanceColorScheme(colorScheme.name);
+
+  Future<void> setAppearanceTheme(String theme) =>
+      _proxy.setAppearanceTheme(theme);
 }

@@ -7,6 +7,7 @@ class DesktopSettingsProxy extends DbusProxy {
 
   static const kAppearanceWallpaper = 'AppearanceWallpaper';
   static const kAppearanceColorScheme = 'AppearanceColorScheme';
+  static const kAppearanceTheme = 'AppearanceTheme';
 
   DesktopSettingsProxy(
     DBusClient client, {
@@ -23,9 +24,15 @@ class DesktopSettingsProxy extends DbusProxy {
   Future<void> setAppearanceColorScheme(String colorScheme) =>
       object.setProperty(interface, kAppearanceColorScheme, DBusString(colorScheme));
 
+  Future<void> setAppearanceTheme(String theme) =>
+      object.setProperty(interface, kAppearanceTheme, DBusString(theme));
+
   Future<String> get appearanceWallpaper async =>
       (await object.getProperty(interface, kAppearanceWallpaper)).asString();
 
   Future<String> get appearanceColorScheme async =>
       (await object.getProperty(interface, kAppearanceColorScheme)).asString();
+
+  Future<String> get appearanceTheme async =>
+      (await object.getProperty(interface, kAppearanceTheme)).asString();
 }
