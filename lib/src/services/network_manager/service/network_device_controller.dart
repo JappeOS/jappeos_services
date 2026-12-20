@@ -259,18 +259,16 @@ class WifiDeviceController
               secret: secret,
             ),
         matches: (requestId, result) => result.$1 == requestId,
-        timeout: const Duration(seconds: 25),
+        timeout: const Duration(seconds: 120),
       );
 
       if (res.$2) return;
 
-      if (res.$3 == 'noSecrets' || res.$3 == 'loginFailed') {
-        throw WifiAuthException();
-      } else {
-        throw WifiConnectException("Connect failed (${res.$3}): ${res.$4}");
-      }
+      throw _wifiConnectionFailure(res.$3, res.$4);
     } on DBusErrorException catch (e) {
-      throw WifiConnectException(e.message);
+      throw WifiConnectException(
+        e.message.isEmpty ? 'Wi-Fi request failed.' : e.message,
+      );
     } on TimeoutException {
       throw WifiConnectException(
         "Timed out while waiting for connection result",
@@ -307,6 +305,23 @@ class WifiDeviceController
   void dispose() {
     _accessPoints.dispose();
     super.dispose();
+  }
+
+  static Exception _wifiConnectionFailure(String reason, String message) {
+    if (reason == 'noSecrets' || reason == 'loginFailed') {
+      return WifiAuthException();
+    }
+    return WifiConnectException(switch (reason) {
+      'ipConfigInvalid' => 'Could not obtain an IP address.',
+      'connectTimeout' => 'Wi-Fi connection timed out.',
+      'userDisconnected' => 'Connection cancelled.',
+      'deviceDisconnected' => 'Wi-Fi device disconnected.',
+      'deviceRemoved' => 'Wi-Fi device removed.',
+      'serviceStopped' ||
+      'serviceStartFailed' ||
+      'serviceStartTimeout' => 'Network service unavailable.',
+      _ => message.isEmpty ? 'Could not connect to Wi-Fi.' : message,
+    });
   }
 }
 
