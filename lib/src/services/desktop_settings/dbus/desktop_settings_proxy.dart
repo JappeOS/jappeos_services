@@ -1,4 +1,5 @@
 import 'package:dbus/dbus.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../dbus_proxy.dart';
 
@@ -8,6 +9,8 @@ class DesktopSettingsProxy extends DbusProxy {
   static const kAppearanceWallpaper = 'AppearanceWallpaper';
   static const kAppearanceColorScheme = 'AppearanceColorScheme';
   static const kAppearanceTheme = 'AppearanceTheme';
+  static const kAppearanceLightIconTheme = 'AppearanceLightIconTheme';
+  static const kAppearanceDarkIconTheme = 'AppearanceDarkIconTheme';
 
   DesktopSettingsProxy(
     DBusClient client, {
@@ -27,6 +30,12 @@ class DesktopSettingsProxy extends DbusProxy {
   Future<void> setAppearanceTheme(String theme) =>
       object.setProperty(interface, kAppearanceTheme, DBusString(theme));
 
+  Future<void> setAppearanceLightIconTheme(String iconTheme) =>
+      object.setProperty(interface, kAppearanceLightIconTheme, DBusString(iconTheme));
+
+  Future<void> setAppearanceDarkIconTheme(String iconTheme) =>
+      object.setProperty(interface, kAppearanceDarkIconTheme, DBusString(iconTheme));
+
   Future<String> get appearanceWallpaper async =>
       (await object.getProperty(interface, kAppearanceWallpaper)).asString();
 
@@ -35,4 +44,10 @@ class DesktopSettingsProxy extends DbusProxy {
 
   Future<String> get appearanceTheme async =>
       (await object.getProperty(interface, kAppearanceTheme)).asString();
+
+  Future<String> get appearanceLightIconTheme async =>
+      (await object.getProperty(interface, kAppearanceLightIconTheme)).asString();
+
+  Future<String> get appearanceDarkIconTheme async =>
+      (await object.getProperty(interface, kAppearanceDarkIconTheme)).asString();
 }

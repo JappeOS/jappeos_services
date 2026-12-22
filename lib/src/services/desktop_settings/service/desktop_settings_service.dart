@@ -16,6 +16,8 @@ class DesktopSettingsService extends Service {
   String _appearanceWallpaper = "";
   ColorScheme? _appearanceColorScheme;
   String? _appearanceTheme;
+  String? _appearanceLightIconTheme;
+  String? _appearanceDarkIconTheme;
 
   DesktopSettingsService() : super(ServiceType.session) {
     _proxy = DesktopSettingsProxy(client);
@@ -33,12 +35,18 @@ class DesktopSettingsService extends Service {
             );
         _appearanceTheme =
             properties[DesktopSettingsProxy.kAppearanceTheme]?.asString();
+        _appearanceLightIconTheme =
+            properties[DesktopSettingsProxy.kAppearanceLightIconTheme]?.asString();
+        _appearanceDarkIconTheme =
+            properties[DesktopSettingsProxy.kAppearanceDarkIconTheme]?.asString();
         notifyListeners();
       },
       onUnavailable: () {
         _appearanceWallpaper = "";
         _appearanceColorScheme = null;
         _appearanceTheme = null;
+        _appearanceLightIconTheme = null;
+        _appearanceDarkIconTheme = null;
         notifyListeners();
       },
       onError: _onError,
@@ -56,6 +64,8 @@ class DesktopSettingsService extends Service {
   String get appearanceWallpaper => _appearanceWallpaper;
   ColorScheme? get appearanceColorScheme => _appearanceColorScheme;
   String? get appearanceTheme => _appearanceTheme;
+  String? get appearanceLightIconTheme => _appearanceLightIconTheme;
+  String? get appearanceDarkIconTheme => _appearanceDarkIconTheme;
 
   @override
   void dispose() {
@@ -73,4 +83,10 @@ class DesktopSettingsService extends Service {
 
   Future<void> setAppearanceTheme(String theme) =>
       _proxy.setAppearanceTheme(theme);
+
+  Future<void> setAppearanceLightIconTheme(String iconTheme) =>
+      _proxy.setAppearanceLightIconTheme(iconTheme);
+
+  Future<void> setAppearanceDarkIconTheme(String iconTheme) =>
+      _proxy.setAppearanceDarkIconTheme(iconTheme);
 }
