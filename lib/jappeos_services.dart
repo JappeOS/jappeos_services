@@ -24,6 +24,10 @@ export 'src/services/session_manager/model/session_info.dart';
 // AccountManagerService
 export 'src/services/account_manager/account_manager_service.dart';
 
+// AuthenticationAgentService
+export 'src/services/authentication_agent/service/authentication_agent_service.dart';
+export 'src/services/authentication_agent/model/authentication_session.dart';
+
 // NetworkManagerService
 export 'src/services/network_manager/service/network_device_controller.dart'
     show WifiAuthException, WifiConnectException;
