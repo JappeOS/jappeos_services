@@ -57,3 +57,7 @@ export 'src/services/notification_manager/model/notification.dart';
 // DesktopSettingsService
 export 'src/services/desktop_settings/service/desktop_settings_service.dart';
 export 'src/services/desktop_settings/model/color_scheme.dart';
+
+// VirtualRealityService
+export 'src/services/virtual_reality/service/virtual_reality_service.dart';
+export 'src/services/virtual_reality/model/paired_device.dart';
