@@ -10,6 +10,7 @@ class VirtualRealityProxy extends DbusProxy {
   static const kHeadsetConnected = 'HeadsetConnected';
   static const kSessionRunning = 'SessionRunning';
   static const kPairingEnabled = 'PairingEnabled';
+  static const kPairingPin = 'PairingPin';
   static const kHeadsetName = 'HeadsetName';
   static const kPairedDevices = 'PairedDevices';
   static const kSupportedRefreshRates = 'SupportedRefreshRates';

@@ -17,6 +17,7 @@ class VirtualRealityService extends Service {
   bool _headsetConnected = false;
   bool _sessionRunning = false;
   bool _pairingEnabled = false;
+  String _pairingPin = '';
   String _headsetName = '';
   List<PairedDevice> _pairedDevices = const [];
   List<double> _supportedRefreshRates = const [];
@@ -44,6 +45,7 @@ class VirtualRealityService extends Service {
   bool get headsetConnected => _headsetConnected;
   bool get sessionRunning => _sessionRunning;
   bool get pairingEnabled => _pairingEnabled;
+  String get pairingPin => _pairingPin;
   String get headsetName => _headsetName;
   List<PairedDevice> get pairedDevices => _pairedDevices;
   List<double> get supportedRefreshRates => _supportedRefreshRates;
@@ -86,6 +88,8 @@ class VirtualRealityService extends Service {
         properties[VirtualRealityProxy.kSessionRunning]?.asBoolean() ?? false;
     _pairingEnabled =
         properties[VirtualRealityProxy.kPairingEnabled]?.asBoolean() ?? false;
+    _pairingPin =
+        properties[VirtualRealityProxy.kPairingPin]?.asString() ?? '';
     _headsetName =
         properties[VirtualRealityProxy.kHeadsetName]?.asString() ?? '';
 
